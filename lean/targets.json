@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-082700-5602-EggeFishburnConjecture1017Equation43",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation $\\pi$ of length $n$ lists the integers $1,\\ldots,n$ once each. It contains a classical pattern $\\sigma$ if it has a subsequence of the same length and relative order as $\\sigma$, and avoids $\\sigma$ if it has no such subsequence. The permutation is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$.\n\nWrite $F_n(\\sigma,\\tau)$ for the set of Fishburn permutations of length $n$ that avoid both classical patterns $\\sigma$ and $\\tau$. Prove that for every integer $n\\ge 1$, \n\n$$\n\\lvert F_n(321,14253)\\rvert=\\lvert F_n(321,21354)\\rvert=2^n-\\binom{n}{2}-1.\n$$",
+          "title": "Egge’s Conjecture 10.17, equation (43), on Fishburn permutations avoiding 321 and a five-letter pattern",
+          "value": "The formula gives a common enumeration for two distinct restrictions on 321-avoiding Fishburn permutations. It is also the number of nonempty subsets of an n-element set whose size is different from two."
+        },
+        "zh": {
+          "statement": "长为 $n$ 的置换 $\\pi$ 由整数 $1,\\ldots,n$ 各出现一次排成。若 $\\pi$ 有一个与经典模式 $\\sigma$ 长度相同且相对大小次序相同的子序列，就称 $\\pi$ 包含 $\\sigma$，否则称它避免 $\\sigma$。若不存在满足 $1\\le i<i+1<j\\le n$ 且 $\\pi_i=\\pi_j+1<\\pi_{i+1}$ 的下标，就称 $\\pi$ 为 Fishburn 置换。\n\n记 $F_n(\\sigma,\\tau)$ 为同时避免经典模式 $\\sigma$ 和 $\\tau$ 的长为 $n$ 的 Fishburn 置换集合。证明对每个整数 $n\\ge 1$，\n\n$$\n\\lvert F_n(321,14253)\\rvert=\\lvert F_n(321,21354)\\rvert=2^n-\\binom{n}{2}-1.\n$$",
+          "title": "Egge 猜想 10.17 式 (43) 中避免 321 及一个五项模式的 Fishburn 置换计数",
+          "value": "该式给出避免 321 的 Fishburn 置换在两种额外模式限制下的共同计数。这个数也是一个 n 元集合中大小不等于二的非空子集数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.17, equation (43), p. 39. Definitions in §1, pp. 1 and 3.",
+        "path": "README.md",
+        "prior_credit": "Eric S. Egge posed the two counting formulas together in 2022. Yujie Du and Philip B. Zhang proved both formulas in arXiv:2302.13767v2 (2023), Theorems 4.1 and 4.3, retained in v3 (2024). Theorem 4.1 counts the class avoiding 14253, and Theorem 4.3 counts the class avoiding 21354, both in the Fishburn class avoiding 321 and for every n ≥ 1.\n\nEric S. Egge 于 2022 年一并提出这两条计数公式。Yujie Du 与 Philip B. Zhang 在 arXiv:2302.13767v2（2023）的定理 4.1 和 4.3 中分别证明两式，2024 年的 v3 保留了这两个定理。两条定理都在避免 321 的 Fishburn 置换类中计数，适用于每个 n ≥ 1。",
+        "revision": "26acb7529d11371ac0fb42431dc9cfbf9a5c00f3",
+        "sha256": "3740a792e1dc826d2e614eaca5f3f2d4b9ff0847644a74f92df97f4de8817160"
+      },
+      "state": "preparing",
+      "target_digest": "424617b2a66feae74c6525d85fdf17f51b94b1482cf23d7a793616a990b7d85c"
+    }
+  }
 }
