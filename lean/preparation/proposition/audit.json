@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the only list is [1].",
+      "clause": "permutation-domain",
+      "conclusion": "The carrier consists of the one-line permutations of [n].",
+      "definitions": "List.range' 1 n enumerates 1 through n, each once. List.Perm requires the same multiplicities.",
+      "dependencies": "The Lean check bounds the carrier by List.permutations of the fixed range.",
+      "hypotheses": "A list that passes the permutation test has length n with no repetitions and no values outside [n].",
+      "nonvacuity": "The increasing permutation exists at every length.",
+      "quantifiers": "Each class ranges over all lists of natural numbers for the given length n.",
+      "scope_and_credit": "Egge, §1, pp. 1 and 3, uses one-line permutations and restricts Fₙ to length n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At lengths below three no triple is possible. The permutation 231 fails the guard’s exclusion test at its first adjacent pair.",
+      "clause": "fishburn-condition",
+      "conclusion": "The forbidden triple is exactly an adjacent ascent whose first entry has its immediate predecessor in value later in the permutation.",
+      "definitions": "The first two positions are consecutive and the first entry exceeds the later entry by exactly one.",
+      "dependencies": "The independently compiled equivalence aligns the predicate with the source conventions used by the fixed TrureTuring avoiders.",
+      "hypotheses": "The guards put all three reads in bounds, so getD returns the corresponding list entries.",
+      "nonvacuity": "In an increasing permutation every later entry exceeds the first entry of the adjacent pair.",
+      "quantifiers": "For every zero-based pair i and j with i+1 < j and j < p.length, the displayed bad triple is excluded.",
+      "scope_and_credit": "Egge, §1, p. 1, defines the bivincular Fishburn pattern (231,{1},{1}).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-five pattern cannot appear at length below five. The 321 condition still applies when a 321 subsequence can occur.",
+      "clause": "classical-occurrence",
+      "conclusion": "The mapped sublist preserves the order of the positions and has exactly the relative value order of the pattern.",
+      "definitions": "For each of 321, 14253 and 21354, the used ranks form the entire interval from 1 to the length. The adjacent inequalities therefore order all assigned ranks strictly.",
+      "dependencies": "The check compiles the equivalence with the fixed TrureTuring implementation of the same rank assignment and subsequence test.",
+      "hypotheses": "A matching subsequence yields the rank assignment by sorting its entries. Its selected values already lie in p, which supplies the membership conjunct.",
+      "nonvacuity": "All three forbidden patterns have a descent, so the increasing permutation avoids each.",
+      "quantifiers": "A pattern occurs if some assignment of values to ranks produces the indicated sublist. The avoider definition excludes such assignments for each listed pattern.",
+      "scope_and_credit": "Egge, §1, p. 3, defines classical containment and avoidance by relative order of subsequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both cardinalities and the formula give 1. At n = 0 each class contains the empty permutation and the formula gives 0, consistent with excluding that length.",
+      "clause": "both-counts",
+      "conclusion": "Each of the two finite cardinalities equals 2^n − choose(n,2) − 1. Equality to the same right hand side is equivalent to the printed chain.",
+      "definitions": "EggeFishburnFiveLetter.avoiders applies the Fishburn condition and forbids every listed classical pattern. The two sets are specified by [321,14253] and [321,21354].",
+      "dependencies": "The finite carrier makes Set.ncard the ordinary finite cardinality. A separate Lean check proves choose(n,2)+1 ≤ 2^n, so the right hand side has exact natural subtraction.",
+      "hypotheses": "The only length restriction is positivity. Both classes avoid 321.",
+      "nonvacuity": "Every positive length admits the increasing permutation. The two classes are distinct at n = 5, where 21354 belongs to the 14253-avoiding class and 14253 belongs to the 21354-avoiding class.",
+      "quantifiers": "The universal quantifier ranges over every natural n with 1 ≤ n. Both equalities hold at the same n.",
+      "scope_and_credit": "Eric S. Egge proposed both equalities together in Conjecture 10.17, Eq. (43). Yujie Du and Philip B. Zhang prove the 14253 and 21354 counts in arXiv:2302.13767v3, Theorems 4.1 and 4.3 respectively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1aa462c2da68ba35739eb61ff3e68574226913c997d5ceaa28211a812c3066df",
+  "repository": "lean4human/L4H-20261208-082700-5602-EggeFishburnConjecture1017Equation43",
+  "reviewer_operation": "site-review-cYdxfMuAymqsfU4rUP08zQPwMco-Q7fgaETISvR2wVA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed arXiv v1 PDF at pp. 1, 3 and 39 and verified the HTML equation anchor. Eq. (43) contains both counts for n ≥ 1 and uses the two distinct five-entry patterns in addition to 321. The frozen manuscript, the published English and Chinese statements, and the frozen Lean statement retain the full scope. Eq. (38) through Eq. (42) in the same conjecture use other classes and formulas. Egge is the proposer and reports checking the conjecture through n = 20. Du and Zhang independently supply both full written counts in the fixed v3 text, Theorems 4.1 and 4.3, with the same Fishburn convention, classical patterns, and positive-length domain.",
+  "source_digest": "3740a792e1dc826d2e614eaca5f3f2d4b9ff0847644a74f92df97f4de8817160",
+  "target_id": "proposition"
+}
