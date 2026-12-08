@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation $\\pi$ of length $n$ lists the integers $1,\\ldots,n$ once each.",
+      "id": "permutation-domain",
+      "lean_fragment": "p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The permutation is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$.",
+      "id": "fishburn-condition",
+      "lean_fragment": "def EggeFishburnFiveLetter.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It contains a classical pattern $\\sigma$ if it has a subsequence of the same length and relative order as $\\sigma$, and avoids $\\sigma$ if it has no such subsequence.",
+      "id": "classical-occurrence",
+      "lean_fragment": "(pattern.map value).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lvert F_n(321,14253)\\rvert=\\lvert F_n(321,21354)\\rvert=2^n-\\binom{n}{2}-1.\n$$",
+      "id": "both-counts",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (EggeFishburnFiveLetter.avoiders n [[3, 2, 1], [1, 4, 2, 5, 3]]).ncard =\n      2 ^ n - Nat.choose n 2 - 1 ∧\n    (EggeFishburnFiveLetter.avoiders n [[3, 2, 1], [2, 1, 3, 5, 4]]).ncard =\n      2 ^ n - Nat.choose n 2 - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26acb7529d11371ac0fb42431dc9cfbf9a5c00f3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition gives both cardinality equalities at every positive length. The formula also counts nonempty subsets of [n] of size other than two.",
+      "credit": "Eric S. Egge proposed Eq. (43) on p. 39 of arXiv:2208.01484v1 (2022). Yujie Du and Philip B. Zhang proved the two identities in Theorems 4.1 and 4.3 of arXiv:2302.13767v2 (2023), retained in v3 (2024) and published in Discrete Mathematics, DOI 10.1016/j.disc.2024.113952.",
+      "motivation": "Egge asks for the common enumeration of two classes of 321-avoiding Fishburn permutations with different length-five restrictions.",
+      "statement": "A permutation $\\pi$ of length $n$ lists the integers $1,\\ldots,n$ once each. It contains a classical pattern $\\sigma$ if it has a subsequence of the same length and relative order as $\\sigma$, and avoids $\\sigma$ if it has no such subsequence. The permutation is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$.\n\nWrite $F_n(\\sigma,\\tau)$ for the set of Fishburn permutations of length $n$ that avoid both classical patterns $\\sigma$ and $\\tau$. Prove that for every integer $n\\ge 1$, \n\n$$\n\\lvert F_n(321,14253)\\rvert=\\lvert F_n(321,21354)\\rvert=2^n-\\binom{n}{2}-1.\n$$",
+      "title": "Egge’s Conjecture 10.17, equation (43), on Fishburn permutations avoiding 321 and a five-letter pattern"
+    },
+    "zh": {
+      "contribution": "Lean 目标给出每个正整数长度下的两个基数等式。右侧也计数大小不等于二的非空子集。",
+      "credit": "Eric S. Egge 在 arXiv:2208.01484v1（2022）第 39 页提出式 (43)。Yujie Du 与 Philip B. Zhang 在 arXiv:2302.13767v2（2023）的定理 4.1 和 4.3 分别证明两式， 2024 年的 v3 及期刊版本保留了该结果。",
+      "motivation": "Egge 提出两个 Fishburn 置换类的共同计数。两类都避免 321，各自再避免一个不同的五项模式。",
+      "statement": "长为 $n$ 的置换 $\\pi$ 由整数 $1,\\ldots,n$ 各出现一次排成。若 $\\pi$ 有一个与经典模式 $\\sigma$ 长度相同且相对大小次序相同的子序列，就称 $\\pi$ 包含 $\\sigma$，否则称它避免 $\\sigma$。若不存在满足 $1\\le i<i+1<j\\le n$ 且 $\\pi_i=\\pi_j+1<\\pi_{i+1}$ 的下标，就称 $\\pi$ 为 Fishburn 置换。\n\n记 $F_n(\\sigma,\\tau)$ 为同时避免经典模式 $\\sigma$ 和 $\\tau$ 的长为 $n$ 的 Fishburn 置换集合。证明对每个整数 $n\\ge 1$，\n\n$$\n\\lvert F_n(321,14253)\\rvert=\\lvert F_n(321,21354)\\rvert=2^n-\\binom{n}{2}-1.\n$$",
+      "title": "Egge 猜想 10.17 式 (43) 中避免 321 及一个五项模式的 Fishburn 置换计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-082700-5602-EggeFishburnConjecture1017Equation43",
+  "review_scope": {
+    "boundary_cases": "At n = 1 the count is 1. At n = 0 the empty permutation would give count 1 against formula 0. At n < 5 the five-entry patterns cannot occur.",
+    "correspondence": {
+      "conclusion": "The two class cardinalities equal 2^n − choose(n,2) − 1.",
+      "correspondence": "List.Perm models the permutation carrier, bounded list reads model the Fishburn triple, and an increasing rank map and List.Sublist model classical occurrence. Set.ncard yields the finite count. The conjunction preserves both equalities.",
+      "definitions": "The forbidden Fishburn triple and classical pattern avoidance use §1, pp. 1 and 3.",
+      "hypotheses": "Every positive length is included. Each class consists of Fishburn permutations of [n] jointly avoiding 321 and its specified five-entry pattern.",
+      "reviewer": "site-review-cYdxfMuAymqsfU4rUP08zQPwMco-Q7fgaETISvR2wVA",
+      "scope": "This covers the entirety of Eq. (43). Equations (38)–(42) describe different avoidance classes and have their own formulas.",
+      "source_statement": "Eric S. Egge, arXiv:2208.01484v1, §10 p. 39, Conjecture 10.17, Eq. (43). https://arxiv.org/html/2208.01484v1#S10.E43"
+    },
+    "dependencies": "Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679 compiled the frozen target. The supporting checks establish finite carriers, exact natural subtraction, and equivalence with the fixed TrureTuring avoider definition.",
+    "domains": "Positive natural lengths, lists that permute 1 through n, and classical patterns 321, 14253 and 21354.",
+    "nonvacuity": "The increasing permutation belongs to both classes at every positive length. Independent finite enumeration through n = 8 agrees with both predicted counts.",
+    "preparer": "site-publication-26acb7529d11371ac0fb42431dc9cfbf9a5c00f3",
+    "reviewer": "site-review-cYdxfMuAymqsfU4rUP08zQPwMco-Q7fgaETISvR2wVA",
+    "source_sha256": "3740a792e1dc826d2e614eaca5f3f2d4b9ff0847644a74f92df97f4de8817160",
+    "target_digest": "424617b2a66feae74c6525d85fdf17f51b94b1482cf23d7a793616a990b7d85c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "§10, Conjecture 10.17, equation (43), p. 39. Definitions in §1, pp. 1 and 3.",
+    "path": "README.md",
+    "prior_credit": "Eric S. Egge posed the two counting formulas together in 2022. Yujie Du and Philip B. Zhang proved both formulas in arXiv:2302.13767v2 (2023), Theorems 4.1 and 4.3, retained in v3 (2024). Theorem 4.1 counts the class avoiding 14253, and Theorem 4.3 counts the class avoiding 21354, both in the Fishburn class avoiding 321 and for every n ≥ 1.\n\nEric S. Egge 于 2022 年一并提出这两条计数公式。Yujie Du 与 Philip B. Zhang 在 arXiv:2302.13767v2（2023）的定理 4.1 和 4.3 中分别证明两式，2024 年的 v3 保留了这两个定理。两条定理都在避免 321 的 Fishburn 置换类中计数，适用于每个 n ≥ 1。",
+    "revision": "26acb7529d11371ac0fb42431dc9cfbf9a5c00f3",
+    "sha256": "3740a792e1dc826d2e614eaca5f3f2d4b9ff0847644a74f92df97f4de8817160"
+  },
+  "source_digest": "3740a792e1dc826d2e614eaca5f3f2d4b9ff0847644a74f92df97f4de8817160",
+  "sources": {
+    "README.md": {
+      "sha256": "3740a792e1dc826d2e614eaca5f3f2d4b9ff0847644a74f92df97f4de8817160"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Perm.Basic\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Set.Card\n\n/- The definitions follow TrureTuring's FishburnDefs and NonnestingDefs\n   (Apache-2.0), revision 83f09341cbb0bcc9a12ebf34cc5329ef751faf20. -/\n\n/-- A Fishburn permutation has no adjacent ascent whose first entry has its\nimmediate predecessor in value at a later position. Indices start at zero. -/\ndef EggeFishburnFiveLetter.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)\n\n/-- A classical permutation pattern occurs if assigning strictly increasing\nvalues to its ranks yields a sublist of the permutation. -/\ndef EggeFishburnFiveLetter.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p\n\n/-- Fishburn permutations of the integers from 1 through n that avoid\nevery listed classical pattern. -/\ndef EggeFishburnFiveLetter.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeFishburnFiveLetter.isFishburn p ∧\n    ∀ pattern ∈ patterns, ¬ EggeFishburnFiveLetter.occurs pattern p}\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.17, equation (43). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (EggeFishburnFiveLetter.avoiders n [[3, 2, 1], [1, 4, 2, 5, 3]]).ncard =\n      2 ^ n - Nat.choose n 2 - 1 ∧\n    (EggeFishburnFiveLetter.avoiders n [[3, 2, 1], [2, 1, 3, 5, 4]]).ncard =\n      2 ^ n - Nat.choose n 2 - 1\n",
+    "state": "preparing",
+    "target_digest": "424617b2a66feae74c6525d85fdf17f51b94b1482cf23d7a793616a990b7d85c"
+  },
+  "target_id": "proposition"
+}

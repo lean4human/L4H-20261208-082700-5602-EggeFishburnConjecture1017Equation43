@@ -24,6 +24,30 @@
           "value": "该式给出避免 321 的 Fishburn 置换在两种额外模式限制下的共同计数。这个数也是一个 n 元集合中大小不等于二的非空子集数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 the count is 1. At n = 0 the empty permutation would give count 1 against formula 0. At n < 5 the five-entry patterns cannot occur.",
+        "correspondence": {
+          "conclusion": "The two class cardinalities equal 2^n − choose(n,2) − 1.",
+          "correspondence": "List.Perm models the permutation carrier, bounded list reads model the Fishburn triple, and an increasing rank map and List.Sublist model classical occurrence. Set.ncard yields the finite count. The conjunction preserves both equalities.",
+          "definitions": "The forbidden Fishburn triple and classical pattern avoidance use §1, pp. 1 and 3.",
+          "hypotheses": "Every positive length is included. Each class consists of Fishburn permutations of [n] jointly avoiding 321 and its specified five-entry pattern.",
+          "reviewer": "site-review-cYdxfMuAymqsfU4rUP08zQPwMco-Q7fgaETISvR2wVA",
+          "scope": "This covers the entirety of Eq. (43). Equations (38)–(42) describe different avoidance classes and have their own formulas.",
+          "source_statement": "Eric S. Egge, arXiv:2208.01484v1, §10 p. 39, Conjecture 10.17, Eq. (43). https://arxiv.org/html/2208.01484v1#S10.E43"
+        },
+        "dependencies": "Lean 4.35.0 and Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679 compiled the frozen target. The supporting checks establish finite carriers, exact natural subtraction, and equivalence with the fixed TrureTuring avoider definition.",
+        "domains": "Positive natural lengths, lists that permute 1 through n, and classical patterns 321, 14253 and 21354.",
+        "evidence": {
+          "audit_sha256": "b420946f9da2bfd236f6202f028cef2b82736000621dc22099bdd4b1473851a1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1aa462c2da68ba35739eb61ff3e68574226913c997d5ceaa28211a812c3066df"
+        },
+        "nonvacuity": "The increasing permutation belongs to both classes at every positive length. Independent finite enumeration through n = 8 agrees with both predicted counts.",
+        "preparer": "site-publication-26acb7529d11371ac0fb42431dc9cfbf9a5c00f3",
+        "reviewer": "site-review-cYdxfMuAymqsfU4rUP08zQPwMco-Q7fgaETISvR2wVA",
+        "source_sha256": "3740a792e1dc826d2e614eaca5f3f2d4b9ff0847644a74f92df97f4de8817160",
+        "target_digest": "424617b2a66feae74c6525d85fdf17f51b94b1482cf23d7a793616a990b7d85c"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "26acb7529d11371ac0fb42431dc9cfbf9a5c00f3",
         "sha256": "3740a792e1dc826d2e614eaca5f3f2d4b9ff0847644a74f92df97f4de8817160"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "424617b2a66feae74c6525d85fdf17f51b94b1482cf23d7a793616a990b7d85c"
     }
   }
